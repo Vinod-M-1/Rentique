@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS VARIABLES ─── */
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8F6F3;
+  --bg-card: #FFFFFF;
+  --border: #E8E2D9;
+  --border-hover: #D6C3A3;
+  --text-primary: #1C1C1C;
+  --text-secondary: #7A7A7A;
+  --accent: #A67C52;
+}
+
+/* ─── BASE ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ─── COMPONENT CLASSES ─── */
+@layer components {
+  /* Cards */
+  .glass-card {
+    @apply rounded-xl border border-brand-200 bg-white shadow-[0_4px_24px_rgba(0,0,0,0.03)] transition-shadow duration-300;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:shadow-[0_8px_32px_rgba(0,0,0,0.08)];
+  }
+
+  .dark-card {
+    @apply rounded-xl border border-brand-200 bg-brand-100 shadow-[0_4px_24px_rgba(0,0,0,0.03)];
+  }
+
+  /* Inputs */
+  .input-apple {
+    @apply w-full rounded-xl border border-brand-200 bg-white px-4 py-3.5 text-sm text-brand-900 placeholder-brand-700 outline-none transition-all duration-300 focus:border-brand-500 focus:ring-1 focus:ring-brand-500/30;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-brand-500 px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-brand-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100;
+  }
+
+  .btn-primary-lg {
+    @apply btn-primary px-8 py-4 text-base;
+  }
+
+  .btn-blue {
+    @apply btn-primary;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-xl border border-brand-200 bg-transparent px-6 py-3 text-sm font-medium text-brand-900 transition-all duration-300 hover:border-brand-400 hover:bg-brand-50 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium text-brand-700 transition-all duration-300 hover:bg-brand-100 hover:text-brand-900;
+  }
+
+  /* Section Heading */
+  .section-heading {
+    @apply text-3xl font-semibold tracking-tight text-brand-900 md:text-4xl lg:text-5xl;
+  }
+
+  .section-subheading {
+    @apply mt-4 max-w-2xl text-base text-brand-700 md:text-xl font-normal leading-relaxed;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center rounded-md px-2.5 py-1 text-xs font-medium tracking-wide border;
+  }
+
+  .badge-purple {
+    @apply badge border-brand-200 bg-brand-100 text-brand-800;
+  }
+
+  .badge-blue {
+    @apply badge border-brand-200 bg-white text-brand-900;
+  }
+
+  .badge-men {
+    @apply badge border-brand-200 bg-brand-50 text-brand-700;
+  }
+
+  .badge-women {
+    @apply badge border-brand-200 bg-brand-50 text-brand-700;
+  }
+
+  .badge-unisex {
+    @apply badge border-brand-200 bg-brand-50 text-brand-700;
+  }
+
+  /* Text Styles */
+  .apple-text {
+    @apply text-brand-900 font-semibold;
+  }
+
+  /* Nav Link */
+  .nav-link {
+    @apply relative text-sm font-medium text-brand-700 transition-colors duration-300 hover:text-brand-900;
+  }
+
+  .nav-link-active {
+    @apply text-brand-900;
+  }
+}
+
+/* ─── TICKER ─── */
+.ticker-wrapper {
+  overflow: hidden;
+  width: 100%;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 40s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(41, 151, 255, 0.4);
+  color: #fff;
+}
